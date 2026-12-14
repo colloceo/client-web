@@ -63,12 +63,12 @@ export const OrdersPage: React.FC = () => {
 
       {/* Filter Tabs + Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 self-start">
+        <div className="grid grid-cols-3 sm:inline-flex p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 w-full sm:w-auto">
           {(['active', 'completed', 'canceled'] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors ${
+              className={`px-4 py-2 sm:py-1.5 rounded-xl text-xs font-semibold capitalize transition-colors ${
                 tab === t
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -86,7 +86,7 @@ export const OrdersPage: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search tracking # or address..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-10 pr-4 py-2.5 sm:py-2 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/70 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
       </div>
@@ -166,9 +166,9 @@ export const OrdersPage: React.FC = () => {
               const pickup = order.payload?.pickup?.address || order.payload?.pickup?.name || 'Pickup';
               const dropoff = order.payload?.dropoff?.address || order.payload?.dropoff?.name || 'Dropoff';
               return (
-                <Card key={id} className="p-4 space-y-3" onClick={() => navigate(`/orders/${id}`)}>
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-sm">#{tracking}</span>
+                <Card key={id} className="p-4 space-y-3 cursor-pointer active:scale-[0.99] transition-transform" onClick={() => navigate(`/orders/${id}`)}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-sm truncate">#{tracking}</span>
                     <Badge label={stageLabel(order, order.tracker_data)} status={order.status} />
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-1.5">

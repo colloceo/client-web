@@ -232,7 +232,7 @@ export const NewOrderPage: React.FC = () => {
                               value={searchVal}
                               onChange={(e) => handleLookup(which, e.target.value)}
                               placeholder={`Search ${which} address...`}
-                              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                              className="w-full pl-10 pr-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                             />
                           </div>
                           {results.length > 0 && (
@@ -332,7 +332,7 @@ export const NewOrderPage: React.FC = () => {
                     type="datetime-local"
                     value={scheduledAt}
                     onChange={(e) => setScheduledAt(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+                    className="w-full px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
                   />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export const NewOrderPage: React.FC = () => {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Gate code, recipient instructions..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+                    className="w-full px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
                   />
                 </div>
               </Card>

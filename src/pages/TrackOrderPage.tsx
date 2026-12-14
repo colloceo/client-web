@@ -95,8 +95,8 @@ export const TrackOrderPage: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-4 overflow-y-auto pr-0.5">
-          <Card className="p-5 space-y-4">
+        <div className="space-y-3.5 sm:space-y-4 overflow-y-auto pr-0.5">
+          <Card className="p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500">Estimated Arrival</span>
               <span className="text-sm font-bold text-indigo-500 flex items-center gap-1">

@@ -117,7 +117,7 @@ export const SupportPage: React.FC = () => {
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card className="divide-y divide-slate-200 dark:divide-slate-800 h-fit">
+          <Card className={`${selected ? 'hidden md:block' : 'block'} divide-y divide-slate-200 dark:divide-slate-800 h-fit`}>
             {issues.map((iss) => (
               <button
                 key={resourceIdentifier(iss)}
@@ -136,7 +136,14 @@ export const SupportPage: React.FC = () => {
           </Card>
 
           {selected && (
-            <Card className="p-5 space-y-4">
+            <Card className="p-4 sm:p-5 space-y-4">
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                className="md:hidden text-xs font-medium text-indigo-500 hover:underline"
+              >
+                ← All tickets
+              </button>
               <div>
                 <h3 className="font-semibold text-base">{selected.title}</h3>
                 <p className="text-xs text-slate-500 mt-1">{selected.report}</p>
@@ -155,9 +162,9 @@ export const SupportPage: React.FC = () => {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder="Write a reply..."
-                  className="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-xs"
+                  className="flex-1 px-3.5 py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-xs"
                 />
-                <button type="submit" className="p-2 rounded-xl bg-indigo-600 text-white">
+                <button type="submit" className="px-3.5 py-2.5 rounded-2xl sm:rounded-xl bg-indigo-600 text-white">
                   <Send className="w-4 h-4" />
                 </button>
               </form>

@@ -75,6 +75,7 @@ export function App() {
 
                 <Route path="/account" element={<AccountLayout />}>
                   <Route index element={<ProfilePage />} />
+                  <Route path="profile" element={<ProfilePage />} />
                   <Route path="places" element={<AddressBookPage />} />
                   <Route path="team" element={<TeamPage />} />
                   <Route path="invoices" element={<InvoicesPage />} />
