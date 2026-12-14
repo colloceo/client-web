@@ -42,68 +42,69 @@ export const DashboardPage: React.FC = () => {
   if (loading) return <LoadingSpinner label="Loading dashboard..." />;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Overview of your active deliveries, invoices, and support tickets.
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Dashboard</h1>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
+            Active deliveries, invoices &amp; tickets
           </p>
         </div>
         <Link
           to="/new-order"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors shadow-sm"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition-colors shadow-sm shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>New Delivery</span>
+          <span className="sm:hidden">New</span>
+          <span className="hidden sm:inline">New Delivery</span>
         </Link>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
-        <Card className="p-4 lg:p-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <Card className="p-3.5 sm:p-5">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
             <span>Active Orders</span>
-            <Truck className="w-4 h-4 text-indigo-500" />
+            <Truck className="w-4 h-4 text-indigo-500 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold">{data?.orders?.active ?? 0}</p>
+          <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold">{data?.orders?.active ?? 0}</p>
         </Card>
 
-        <Card className="p-4 lg:p-5">
+        <Card className="p-3.5 sm:p-5">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
             <span>Completed</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold">{data?.orders?.completed ?? 0}</p>
+          <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold">{data?.orders?.completed ?? 0}</p>
         </Card>
 
         {data?.billingAvailable ? (
-          <Card className="p-4 lg:p-5 cursor-pointer hover:border-indigo-500/40 transition-colors" onClick={() => navigate('/account/invoices')}>
+          <Card className="p-3.5 sm:p-5 cursor-pointer hover:border-indigo-500/40 transition-colors" onClick={() => navigate('/account/invoices')}>
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
               <span>Unpaid Balance</span>
-              <Receipt className="w-4 h-4 text-amber-500" />
+              <Receipt className="w-4 h-4 text-amber-500 shrink-0" />
             </div>
-            <p className="mt-2 text-2xl font-bold">
+            <p className="mt-1.5 sm:mt-2 text-lg sm:text-2xl font-bold truncate">
               {formatMoneyRaw(data.invoices?.balance ?? 0, data.invoices?.currency ?? 'KES')}
             </p>
           </Card>
         ) : (
-          <Card className="p-4 lg:p-5">
+          <Card className="p-3.5 sm:p-5">
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
               <span>Total Orders</span>
-              <Package className="w-4 h-4 text-slate-400" />
+              <Package className="w-4 h-4 text-slate-400 shrink-0" />
             </div>
-            <p className="mt-2 text-2xl font-bold">{data?.orders?.total ?? 0}</p>
+            <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold">{data?.orders?.total ?? 0}</p>
           </Card>
         )}
 
-        <Card className="p-4 lg:p-5 cursor-pointer hover:border-indigo-500/40 transition-colors" onClick={() => navigate('/account/support')}>
+        <Card className="p-3.5 sm:p-5 cursor-pointer hover:border-indigo-500/40 transition-colors" onClick={() => navigate('/account/support')}>
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
             <span>Open Tickets</span>
-            <LifeBuoy className="w-4 h-4 text-rose-500" />
+            <LifeBuoy className="w-4 h-4 text-rose-500 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold">{data?.issues?.open ?? 0}</p>
+          <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold">{data?.issues?.open ?? 0}</p>
         </Card>
       </div>
 
@@ -165,8 +166,8 @@ export const DashboardPage: React.FC = () => {
                   className="p-4 lg:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors"
                 >
                   <div className="min-w-0 space-y-1 cursor-pointer" onClick={() => navigate(`/orders/${id}`)}>
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-semibold text-sm">#{tracking}</span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-sm break-all">#{tracking}</span>
                       <Badge label={stageLabel(order, order.tracker_data)} status={order.status} />
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 truncate">

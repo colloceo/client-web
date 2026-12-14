@@ -82,6 +82,7 @@ export function App() {
                   <Route path="documents" element={<DocumentsPage />} />
                   <Route path="support" element={<SupportPage />} />
                   <Route path="support/:id" element={<SupportPage />} />
+                  <Route path="notifications" element={<NotificationsPage />} />
                 </Route>
               </Route>
 

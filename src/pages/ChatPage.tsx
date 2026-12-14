@@ -83,7 +83,7 @@ export const ChatPage: React.FC = () => {
   const myUserUuid = user?.user_uuid ?? user?.uuid;
 
   return (
-    <div className="h-[calc(100vh-10rem)] lg:h-[calc(100vh-8rem)] flex gap-4">
+    <div className="h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-8rem)] flex gap-4">
       {/* Channels List (hidden on mobile when a channel is open) */}
       <Card className={`${channelId ? 'hidden lg:flex' : 'flex'} w-full lg:w-80 flex-col overflow-hidden shrink-0`}>
         <div className="p-4 border-b border-slate-200 dark:border-slate-800">

@@ -20,7 +20,7 @@ export const Badge: React.FC<BadgeProps> = ({ label, color, status, className = 
   const resolved = color ?? (status ? getColorFromStatus(status) : 'slate');
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${COLOR_MAP[resolved]} ${className}`}
+      className={`inline-flex items-center whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full text-xs font-medium border ${COLOR_MAP[resolved]} ${className}`}
     >
       {label}
     </span>

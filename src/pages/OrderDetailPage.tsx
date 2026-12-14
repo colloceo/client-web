@@ -95,15 +95,15 @@ export const OrderDetailPage: React.FC = () => {
   const tracking = order.tracking_number?.tracking_number || order.public_id || id;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+          <button onClick={() => navigate(-1)} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-xl lg:text-2xl font-bold">Order #{tracking}</h1>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-base sm:text-xl lg:text-2xl font-bold break-all">Order #{tracking}</h1>
               <Badge label={stageLabel(order, order.tracker_data)} status={order.status} />
             </div>
             <p className="text-xs text-slate-500 mt-0.5">Created {new Date(order.created_at).toLocaleString()}</p>
@@ -137,28 +137,24 @@ export const OrderDetailPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Route & Driver */}
-        <div className="lg:col-span-2 space-y-6">
-          <Card className="p-5 space-y-4">
+        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
+          <Card className="p-4 sm:p-5 space-y-4">
             <h2 className="font-semibold text-base">Route Details</h2>
             <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-slate-500">Pickup</p>
                   <p className="text-sm font-medium">{order.payload?.pickup?.name || order.payload?.pickup?.address || '—'}</p>
                   {order.payload?.pickup?.address && <p className="text-xs text-slate-500">{order.payload.pickup.address}</p>}
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-full bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-indigo-500 shrink-0 mt-1" />
+                <div className="min-w-0">
                   <p className="text-xs font-medium text-slate-500">Dropoff</p>
                   <p className="text-sm font-medium">{order.payload?.dropoff?.name || order.payload?.dropoff?.address || '—'}</p>
                   {order.payload?.dropoff?.address && <p className="text-xs text-slate-500">{order.payload.dropoff.address}</p>}

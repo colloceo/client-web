@@ -50,9 +50,9 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="p-6 space-y-5">
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-600 text-white text-xl font-bold flex items-center justify-center overflow-hidden">
+      <Card className="p-4 sm:p-6 space-y-5">
+        <div className="flex items-center gap-3.5">
+          <div className="w-14 h-14 rounded-xl bg-indigo-600 text-white text-lg font-bold flex items-center justify-center overflow-hidden shrink-0">
             {user?.avatar_url ? (
               <img src={user.avatar_url} alt={user.name} className="w-full h-full object-cover" />
             ) : (
@@ -103,11 +103,11 @@ export const ProfilePage: React.FC = () => {
 
           {error && <p className="text-xs text-rose-500">{error}</p>}
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium inline-flex items-center gap-2"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               Save Changes

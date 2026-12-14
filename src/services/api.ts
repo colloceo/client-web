@@ -40,6 +40,9 @@ export function isAuthError(error: any): boolean {
 }
 
 const getBaseHost = (): string => {
+  if (import.meta.env.DEV) {
+    return '/api';
+  }
   const host = (config('FLEETBASE_HOST', 'https://api.silica.ke') as string).replace(/\/+$/, '');
   return host;
 };

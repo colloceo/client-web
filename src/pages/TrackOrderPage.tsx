@@ -66,26 +66,26 @@ export const TrackOrderPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3">
-        <button onClick={() => navigate(-1)} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700">
+      <div className="flex items-start sm:items-center gap-2.5 sm:gap-3">
+        <button onClick={() => navigate(-1)} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
           <ArrowLeft className="w-4 h-4" />
         </button>
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-base sm:text-xl font-bold break-all">
               Tracking #{order.tracking_number?.tracking_number || order.public_id || id}
             </h1>
             <Badge label={stageLabel(order, tracker)} status={order.status} />
           </div>
           {tracker?.lifecycle?.message && (
-            <p className="text-xs text-slate-500 dark:text-slate-400">{tracker.lifecycle.message}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tracker.lifecycle.message}</p>
           )}
         </div>
       </div>
 
       {/* Responsive Split: Map + Live Status */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:h-[calc(100vh-11rem)]">
-        <div className="lg:col-span-2 h-80 sm:h-96 lg:h-full">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 lg:h-[calc(100vh-11rem)]">
+        <div className="lg:col-span-2 h-64 sm:h-80 lg:h-full">
           <OrderMap
             pickup={pickup}
             dropoff={dropoff}
@@ -116,10 +116,8 @@ export const TrackOrderPage: React.FC = () => {
             </div>
 
             {order.driver_assigned && (
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
-                  <Truck className="w-4 h-4" />
-                </div>
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+                <Truck className="w-4 h-4 text-indigo-500 shrink-0" />
                 <div>
                   <p className="text-sm font-semibold">{order.driver_assigned.name}</p>
                   <p className="text-xs text-slate-500">{order.driver_assigned.phone || 'Assigned driver'}</p>
