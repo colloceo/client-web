@@ -52,7 +52,7 @@ export const ProfilePage: React.FC = () => {
     <div className="space-y-6">
       <Card className="p-4 sm:p-6 space-y-5">
         <div className="flex items-center gap-3.5">
-          <div className="w-14 h-14 rounded-xl bg-indigo-600 text-white text-lg font-bold flex items-center justify-center overflow-hidden shrink-0">
+          <div className="w-14 h-14 rounded bg-indigo-600 text-white text-lg font-bold flex items-center justify-center overflow-hidden shrink-0">
             {user?.avatar_url ? (
               <img src={user.avatar_url} alt={user.name} className="w-full h-full object-cover" />
             ) : (
@@ -78,7 +78,7 @@ export const ProfilePage: React.FC = () => {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+                className="w-full px-4 py-3 sm:py-2.5 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
               />
             </div>
             <div>
@@ -87,7 +87,7 @@ export const ProfilePage: React.FC = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+                className="w-full px-4 py-3 sm:py-2.5 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
               />
             </div>
             <div>
@@ -96,7 +96,7 @@ export const ProfilePage: React.FC = () => {
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+                className="w-full px-4 py-3 sm:py-2.5 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
               />
             </div>
           </div>
@@ -107,7 +107,7 @@ export const ProfilePage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-5 py-2.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               Save Changes
@@ -136,13 +136,13 @@ export const ProfilePage: React.FC = () => {
               value={vendorName}
               onChange={(e) => setVendorName(e.target.value)}
               placeholder="Company name (optional)"
-              className="flex-1 px-4 py-3 sm:py-2 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+              className="flex-1 px-4 py-3 sm:py-2 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
             />
             <button
               type="button"
               disabled={converting}
               onClick={handleConvert}
-              className="px-4 py-3 sm:py-2 rounded-2xl sm:rounded-xl border border-indigo-500/40 text-indigo-500 hover:bg-indigo-500/10 text-sm font-medium"
+              className="px-4 py-3 sm:py-2 rounded sm:rounded border border-indigo-500/40 text-indigo-500 hover:bg-indigo-500/10 text-sm font-medium"
             >
               {converting ? 'Converting...' : 'Convert to Business'}
             </button>

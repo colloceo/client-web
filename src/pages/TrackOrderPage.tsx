@@ -67,7 +67,7 @@ export const TrackOrderPage: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-start sm:items-center gap-2.5 sm:gap-3">
-        <button onClick={() => navigate(-1)} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+        <button onClick={() => navigate(-1)} className="p-2 rounded border border-slate-200 dark:border-slate-700 shrink-0">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <div className="min-w-0 flex-1">

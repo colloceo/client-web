@@ -65,7 +65,7 @@ export const SupportPage: React.FC = () => {
         <h2 className="text-lg font-semibold">Support Tickets</h2>
         <button
           onClick={() => setShowNew((s) => !s)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-medium"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-indigo-600 text-white text-xs font-medium"
         >
           <Plus className="w-4 h-4" /> New Ticket
         </button>
@@ -80,7 +80,7 @@ export const SupportPage: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Subject"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+              className="w-full px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
             />
             <textarea
               required
@@ -88,20 +88,20 @@ export const SupportPage: React.FC = () => {
               value={report}
               onChange={(e) => setReport(e.target.value)}
               placeholder="Describe the issue..."
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+              className="w-full px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
             />
             <div className="flex items-center justify-between">
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as IssuePriority)}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-xs"
+                className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-xs"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
                 <option value="high">High</option>
                 <option value="critical">Critical</option>
               </select>
-              <button type="submit" className="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-medium">
+              <button type="submit" className="px-4 py-1.5 rounded bg-indigo-600 text-white text-xs font-medium">
                 Submit Ticket
               </button>
             </div>
@@ -150,7 +150,7 @@ export const SupportPage: React.FC = () => {
               </div>
               <div className="space-y-2.5 max-h-64 overflow-y-auto border-t border-slate-200 dark:border-slate-800 pt-3">
                 {comments.map((c) => (
-                  <div key={resourceIdentifier(c)} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 text-xs">
+                  <div key={resourceIdentifier(c)} className="p-3 rounded bg-slate-50 dark:bg-slate-900/60 text-xs">
                     <p className="font-semibold">{c.author?.name || 'Support'}</p>
                     <p className="mt-1">{c.content}</p>
                   </div>
@@ -162,9 +162,9 @@ export const SupportPage: React.FC = () => {
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder="Write a reply..."
-                  className="flex-1 px-3.5 py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-xs"
+                  className="flex-1 px-3.5 py-2.5 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-xs"
                 />
-                <button type="submit" className="px-3.5 py-2.5 rounded-2xl sm:rounded-xl bg-indigo-600 text-white">
+                <button type="submit" className="px-3.5 py-2.5 rounded sm:rounded bg-indigo-600 text-white">
                   <Send className="w-4 h-4" />
                 </button>
               </form>

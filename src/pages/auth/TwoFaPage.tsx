@@ -69,7 +69,7 @@ export const TwoFaPage: React.FC = () => {
         </button>
 
         <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center mb-4">
+          <div className="w-12 h-12 rounded bg-indigo-500/15 text-indigo-500 flex items-center justify-center mb-4">
             <ShieldCheck className="w-6 h-6" />
           </div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-white">Enter verification code</h1>
@@ -86,11 +86,11 @@ export const TwoFaPage: React.FC = () => {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="Enter 6-digit code"
-            className="w-full text-center tracking-[0.35em] text-lg font-semibold py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full text-center tracking-[0.35em] text-lg font-semibold py-3 px-4 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
 
           {error && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-600 dark:text-rose-400">
+            <div className="p-3 rounded bg-rose-500/10 border border-rose-500/25 text-xs text-rose-600 dark:text-rose-400">
               {error}
             </div>
           )}
@@ -98,7 +98,7 @@ export const TwoFaPage: React.FC = () => {
           <button
             type="submit"
             disabled={isVerifyingTwoFa}
-            className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 px-4 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors"
           >
             {isVerifyingTwoFa ? (
               <>

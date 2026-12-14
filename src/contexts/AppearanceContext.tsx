@@ -26,10 +26,11 @@ export const AppearanceProvider = ({ children }: { children: React.ReactNode }) 
     const dark = resolveIsDark(nextMode);
     setIsDark(dark);
     const root = document.documentElement;
-    if (dark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
+    root.classList.toggle('dark', dark);
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', dark ? '#0b101b' : '#f8fafc');
     }
   }, []);
 

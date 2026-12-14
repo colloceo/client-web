@@ -133,7 +133,7 @@ export const NewOrderPage: React.FC = () => {
   const canProceedStep1 = !!pickup && !!dropoff;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <div>
         <h1 className="text-xl sm:text-2xl font-bold tracking-tight">New Delivery</h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -153,11 +153,11 @@ export const NewOrderPage: React.FC = () => {
               type="button"
               disabled={!clickable}
               onClick={() => clickable && setStep(num)}
-              className={`px-3 py-2 rounded-xl text-xs font-medium border text-left transition-colors flex items-center gap-2 ${
+              className={`px-3 py-2 rounded text-xs font-medium border text-left transition-colors flex items-center gap-2 ${
                 isCurrent
-                  ? 'border-indigo-500 bg-indigo-600/15 text-indigo-400'
+                  ? 'border-indigo-500 bg-indigo-600/15 text-indigo-600 dark:text-indigo-400'
                   : isDone
-                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                   : 'border-slate-200 dark:border-slate-800 text-slate-500 disabled:opacity-50'
               }`}
             >
@@ -168,9 +168,9 @@ export const NewOrderPage: React.FC = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6">
         {/* Left Wizard Column */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-3 sm:space-y-4">
           {step === 1 && (
             <>
               {configs.length > 0 && (
@@ -184,7 +184,7 @@ export const NewOrderPage: React.FC = () => {
                           type="button"
                           key={key}
                           onClick={() => setSelectedConfig(key)}
-                          className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
+                          className={`px-3.5 py-2 rounded text-xs font-medium border transition-colors ${
                             selectedConfig === key
                               ? 'bg-indigo-600 text-white border-indigo-600'
                               : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -210,7 +210,7 @@ export const NewOrderPage: React.FC = () => {
                     <div key={which} className="space-y-2">
                       <label className="block text-sm font-semibold capitalize">{which} Location</label>
                       {current ? (
-                        <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between gap-2">
+                        <div className="p-3 rounded bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
                             <MapPin className="w-4 h-4 text-indigo-500 shrink-0" />
                             <span className="text-xs sm:text-sm font-medium truncate">{current.address || current.name}</span>
@@ -232,11 +232,11 @@ export const NewOrderPage: React.FC = () => {
                               value={searchVal}
                               onChange={(e) => handleLookup(which, e.target.value)}
                               placeholder={`Search ${which} address...`}
-                              className="w-full pl-10 pr-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                              className="w-full pl-10 pr-4 py-3 sm:py-2.5 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                             />
                           </div>
                           {results.length > 0 && (
-                            <div className="rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-200 dark:divide-slate-800 max-h-40 overflow-y-auto">
+                            <div className="rounded border border-slate-200 dark:border-slate-700 divide-y divide-slate-200 dark:divide-slate-800 max-h-40 overflow-y-auto">
                               {results.map((r, i) => (
                                 <button
                                   type="button"
@@ -260,7 +260,7 @@ export const NewOrderPage: React.FC = () => {
                                   type="button"
                                   key={sp.uuid ?? sp.id}
                                   onClick={() => setter(sp)}
-                                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] hover:bg-indigo-500/15 truncate max-w-full"
+                                  className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-[11px] hover:bg-indigo-500/15 truncate max-w-full"
                                 >
                                   {sp.name || sp.address}
                                 </button>
@@ -279,7 +279,7 @@ export const NewOrderPage: React.FC = () => {
                   type="button"
                   disabled={!canProceedStep1}
                   onClick={() => setStep(2)}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
                 >
                   <span>Next: Service & Timing</span>
                   <ArrowRight className="w-4 h-4" />
@@ -307,7 +307,7 @@ export const NewOrderPage: React.FC = () => {
                           type="button"
                           key={qid}
                           onClick={() => setSelectedQuote(qid)}
-                          className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-colors ${
+                          className={`w-full p-3 rounded border text-left flex items-center justify-between transition-colors ${
                             active
                               ? 'border-indigo-500 bg-indigo-500/10'
                               : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/40'
@@ -332,7 +332,7 @@ export const NewOrderPage: React.FC = () => {
                     type="datetime-local"
                     value={scheduledAt}
                     onChange={(e) => setScheduledAt(e.target.value)}
-                    className="w-full px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+                    className="w-full px-4 py-3 sm:py-2.5 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
                   />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export const NewOrderPage: React.FC = () => {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Gate code, recipient instructions..."
-                    className="w-full px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+                    className="w-full px-4 py-3 sm:py-2.5 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
                   />
                 </div>
               </Card>
@@ -351,14 +351,14 @@ export const NewOrderPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium inline-flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded border border-slate-200 dark:border-slate-700 text-sm font-medium inline-flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-4 h-4" /> Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
+                  className="flex-1 sm:flex-none px-5 py-2.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium inline-flex items-center justify-center gap-2"
                 >
                   <span>Next: Review</span>
                   <ArrowRight className="w-4 h-4" />
@@ -393,7 +393,7 @@ export const NewOrderPage: React.FC = () => {
                   {activeQuoteObj && (
                     <div className="flex justify-between pt-2.5">
                       <span className="text-slate-500">Quote ({activeQuoteObj.service_name || 'Standard'})</span>
-                      <span className="font-bold text-indigo-400">
+                      <span className="font-bold text-indigo-600 dark:text-indigo-400">
                         {formatMoneyRaw(activeQuoteObj.amount ?? 0, activeQuoteObj.currency ?? 'KES')}
                       </span>
                     </div>
@@ -407,7 +407,7 @@ export const NewOrderPage: React.FC = () => {
                 </div>
 
                 {error && (
-                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-500">{error}</div>
+                  <div className="p-3 rounded bg-rose-500/10 border border-rose-500/25 text-xs text-rose-500">{error}</div>
                 )}
               </Card>
 
@@ -415,7 +415,7 @@ export const NewOrderPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium inline-flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded border border-slate-200 dark:border-slate-700 text-sm font-medium inline-flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-4 h-4" /> Back
                 </button>
@@ -423,7 +423,7 @@ export const NewOrderPage: React.FC = () => {
                   type="button"
                   disabled={submitting}
                   onClick={handleSubmit}
-                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-sm inline-flex items-center justify-center gap-2"
+                  className="flex-1 sm:flex-none px-6 py-2.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-sm inline-flex items-center justify-center gap-2"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>{submitting ? 'Creating Order...' : 'Place Delivery Order'}</span>

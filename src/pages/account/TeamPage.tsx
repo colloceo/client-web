@@ -51,7 +51,7 @@ export const TeamPage: React.FC = () => {
         <h2 className="text-lg font-semibold">Team Members</h2>
         <button
           onClick={() => setShowAdd((s) => !s)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-medium"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-indigo-600 text-white text-xs font-medium"
         >
           <Plus className="w-4 h-4" /> Add Member
         </button>
@@ -66,7 +66,7 @@ export const TeamPage: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Full name"
-              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+              className="px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
             />
             <input
               required
@@ -74,19 +74,19 @@ export const TeamPage: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email"
-              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+              className="px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
             />
             <input
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Phone (optional)"
-              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+              className="px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
             />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as 'admin' | 'member')}
-              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
+              className="px-3.5 py-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm"
             >
               <option value="member">Member</option>
               <option value="admin">Admin</option>
@@ -95,7 +95,7 @@ export const TeamPage: React.FC = () => {
               <button type="button" onClick={() => setShowAdd(false)} className="px-3 py-1.5 text-xs text-slate-500">
                 Cancel
               </button>
-              <button type="submit" className="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-medium">
+              <button type="submit" className="px-4 py-1.5 rounded bg-indigo-600 text-white text-xs font-medium">
                 Invite Member
               </button>
             </div>

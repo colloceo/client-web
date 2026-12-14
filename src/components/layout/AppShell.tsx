@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,
@@ -31,6 +31,8 @@ export const AppShell: React.FC = () => {
   const { isDark, toggleTheme } = useAppearance();
   const { connected } = useSocketCluster();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isDashboard = location.pathname === '/';
 
   const logoSrc = isDark ? '/brand/silica-mark-light.svg' : '/brand/silica-mark.svg';
 
@@ -53,7 +55,7 @@ export const AppShell: React.FC = () => {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                `flex items-center gap-3 px-3.5 py-2.5 rounded text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
@@ -83,7 +85,7 @@ export const AppShell: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/50">
+          <div className="flex items-center gap-2.5 px-3 py-2 rounded bg-slate-100/80 dark:bg-slate-800/50">
             <div className="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-semibold flex items-center justify-center shrink-0">
               {abbreviateName(user?.name || user?.email || 'U')}
             </div>
@@ -96,7 +98,7 @@ export const AppShell: React.FC = () => {
             <button
               onClick={logout}
               title="Sign out"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors"
+              className="p-1.5 rounded text-slate-400 hover:text-rose-500 hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -106,8 +108,12 @@ export const AppShell: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
-        {/* Top Header (Mobile & Desktop) */}
-        <header className="sticky top-0 z-20 h-14 lg:h-16 px-4 lg:px-8 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 bg-white/85 dark:bg-[#0f1626]/85 backdrop-blur-md">
+        {/* Top Header: always on desktop, only on Dashboard on mobile */}
+        <header
+          className={`${
+            isDashboard ? 'flex' : 'hidden lg:flex'
+          } sticky top-0 z-20 h-14 lg:h-16 px-4 lg:px-8 items-center justify-between border-b border-slate-200 dark:border-slate-800/80 bg-white/85 dark:bg-[#0f1626]/85 backdrop-blur-md`}
+        >
           <div className="flex items-center gap-2.5 lg:hidden">
             <img src={logoSrc} alt="Silica" className="h-6 w-6" />
             <span className="font-bold text-base">Silica</span>
@@ -121,23 +127,34 @@ export const AppShell: React.FC = () => {
             <button
               onClick={() => navigate('/notifications')}
               aria-label="Notifications"
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <Bell className="w-5 h-5" />
             </button>
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
           </div>
         </header>
 
-        {/* Page Body */}
-        <main className="flex-1 p-3 sm:p-4 lg:p-8 pb-20 lg:pb-8 max-w-7xl w-full mx-auto">
-          <Outlet />
+        {/* Page Body + Footer */}
+        <main className="flex-1 flex flex-col px-2.5 py-2.5 sm:p-4 lg:p-8 pb-20 lg:pb-8 max-w-7xl w-full mx-auto">
+          <div className="flex-1">
+            <Outlet />
+          </div>
+
+          <footer className="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span>© {new Date().getFullYear()} Silica • Customer Portal</span>
+            <div className="flex items-center gap-4">
+              <Link to="/orders" className="hover:text-slate-900 dark:hover:text-white">Orders</Link>
+              <Link to="/account/support" className="hover:text-slate-900 dark:hover:text-white">Support</Link>
+              <Link to="/notifications" className="hover:text-slate-900 dark:hover:text-white">Notifications</Link>
+            </div>
+          </footer>
         </main>
       </div>
 
@@ -149,7 +166,7 @@ export const AppShell: React.FC = () => {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[11px] font-medium transition-colors ${
+              `flex flex-col items-center gap-0.5 px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
                 isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'
               }`
             }

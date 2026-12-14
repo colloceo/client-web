@@ -83,14 +83,14 @@ export const OrderMap: React.FC<OrderMapProps> = ({
 
   if (!apiKey) {
     return (
-      <div className={`w-full ${heightClass} rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-sm text-slate-500`}>
+      <div className={`w-full ${heightClass} rounded bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-sm text-slate-500`}>
         Google Maps API key not configured.
       </div>
     );
   }
 
   return (
-    <div className={`w-full ${heightClass} rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800`}>
+    <div className={`w-full ${heightClass} rounded overflow-hidden border border-slate-200 dark:border-slate-800`}>
       <APIProvider apiKey={apiKey}>
         <Map
           key={isDark ? 'dark' : 'light'}

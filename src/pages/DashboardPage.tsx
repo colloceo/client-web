@@ -49,7 +49,7 @@ export const DashboardPage: React.FC = () => {
   const todayLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-3.5 sm:space-y-6">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
@@ -60,7 +60,7 @@ export const DashboardPage: React.FC = () => {
         </div>
         <Link
           to="/new-order"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span className="sm:hidden">New</span>
@@ -69,7 +69,7 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <Card className="p-4 sm:p-5 min-h-[88px] flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
             <span>Active Orders</span>
@@ -127,7 +127,7 @@ export const DashboardPage: React.FC = () => {
               <div
                 key={act.id}
                 onClick={() => navigate(act.type === 'invoice' ? `/account/invoices/${act.id}` : `/account/support/${act.id}`)}
-                className="p-3 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between cursor-pointer hover:border-indigo-500/40"
+                className="p-3 rounded bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between cursor-pointer hover:border-indigo-500/40"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate">{act.title}</p>
@@ -155,7 +155,7 @@ export const DashboardPage: React.FC = () => {
             title="No orders yet"
             description="Create your first delivery order to start tracking in real time."
             action={
-              <Link to="/new-order" className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium">
+              <Link to="/new-order" className="px-4 py-2 rounded bg-indigo-600 text-white text-sm font-medium">
                 Create Order
               </Link>
             }
@@ -185,13 +185,13 @@ export const DashboardPage: React.FC = () => {
                   <div className="hidden sm:flex items-center gap-2 shrink-0">
                     <Link
                       to={`/orders/${id}/track`}
-                      className="px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-medium hover:bg-indigo-500/20"
+                      className="px-3 py-1.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-medium hover:bg-indigo-500/20"
                     >
                       Track
                     </Link>
                     <Link
                       to={`/orders/${id}`}
-                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                      className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
                     >
                       Details
                     </Link>

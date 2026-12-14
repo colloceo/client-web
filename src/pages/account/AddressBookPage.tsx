@@ -55,7 +55,7 @@ export const AddressBookPage: React.FC = () => {
         <h2 className="text-lg font-semibold">Saved Places</h2>
         <button
           onClick={() => setShowAdd((s) => !s)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-medium"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-indigo-600 text-white text-xs font-medium"
         >
           <Plus className="w-4 h-4" /> Add Place
         </button>
@@ -69,7 +69,7 @@ export const AddressBookPage: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Label (e.g. Warehouse, Office)"
-              className="w-full px-4 py-3 sm:py-2 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+              className="w-full px-4 py-3 sm:py-2 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
             />
             <input
               type="text"
@@ -77,7 +77,7 @@ export const AddressBookPage: React.FC = () => {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Street address"
-              className="w-full px-4 py-3 sm:py-2 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
+              className="w-full px-4 py-3 sm:py-2 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm"
             />
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2.5 text-sm text-slate-500">
@@ -86,7 +86,7 @@ export const AddressBookPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2.5 rounded-2xl sm:rounded-xl bg-indigo-600 text-white text-sm font-medium inline-flex items-center gap-1"
+                className="px-5 py-2.5 rounded sm:rounded bg-indigo-600 text-white text-sm font-medium inline-flex items-center gap-1"
               >
                 {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 Save Place

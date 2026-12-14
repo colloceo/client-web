@@ -46,29 +46,30 @@ export const OrdersPage: React.FC = () => {
   }, [orders, tab]);
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Orders</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Track active deliveries or review past shipments.</p>
+    <div className="space-y-3.5 sm:space-y-5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Orders</h1>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">Track active deliveries or past shipments.</p>
         </div>
         <Link
           to="/new-order"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium shrink-0"
         >
           <Plus className="w-4 h-4" />
-          New Order
+          <span className="sm:hidden">New</span>
+          <span className="hidden sm:inline">New Order</span>
         </Link>
       </div>
 
       {/* Filter Tabs + Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="grid grid-cols-3 sm:inline-flex p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 w-full sm:w-auto">
+        <div className="grid grid-cols-3 sm:inline-flex p-1 rounded bg-slate-200/70 dark:bg-slate-800/80 w-full sm:w-auto">
           {(['active', 'completed', 'canceled'] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-4 py-2 sm:py-1.5 rounded-xl text-xs font-semibold capitalize transition-colors ${
+              className={`px-4 py-2 sm:py-1.5 rounded text-xs font-semibold capitalize transition-colors ${
                 tab === t
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -86,7 +87,7 @@ export const OrdersPage: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search tracking # or address..."
-            className="w-full pl-10 pr-4 py-2.5 sm:py-2 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/70 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-10 pr-4 py-2.5 sm:py-2 rounded sm:rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/70 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
       </div>
@@ -140,13 +141,13 @@ export const OrdersPage: React.FC = () => {
                       <td className="px-5 py-4 text-right space-x-2" onClick={(e) => e.stopPropagation()}>
                         <Link
                           to={`/orders/${id}/track`}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-medium hover:bg-indigo-500/20"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-medium hover:bg-indigo-500/20"
                         >
                           <Navigation className="w-3 h-3" /> Track
                         </Link>
                         <Link
                           to={`/orders/${id}`}
-                          className="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="inline-flex items-center px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
                         >
                           View
                         </Link>
@@ -179,7 +180,7 @@ export const OrdersPage: React.FC = () => {
                     <span className="text-[11px] text-slate-400">{new Date(order.created_at).toLocaleDateString()}</span>
                     <Link
                       to={`/orders/${id}/track`}
-                      className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium"
+                      className="px-3 py-1.5 rounded bg-indigo-600 text-white text-xs font-medium"
                     >
                       Track Live
                     </Link>

@@ -83,7 +83,7 @@ export const ChatPage: React.FC = () => {
   const myUserUuid = user?.user_uuid ?? user?.uuid;
 
   return (
-    <div className="h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-8rem)] flex gap-4">
+    <div className="h-[calc(100dvh-5.5rem)] lg:h-[calc(100vh-8rem)] flex gap-4">
       {/* Channels List (hidden on mobile when a channel is open) */}
       <Card className={`${channelId ? 'hidden lg:flex' : 'flex'} w-full lg:w-80 flex-col overflow-hidden shrink-0`}>
         <div className="p-4 border-b border-slate-200 dark:border-slate-800">
@@ -99,26 +99,31 @@ export const ChatPage: React.FC = () => {
               const cid = ch.uuid ?? ch.id;
               const isSelected = cid === channelId;
               const lastDate = ch.updated_at ? new Date(ch.updated_at) : null;
+              const others = ch.participants?.filter((p) => (p.user_uuid ?? p.uuid ?? p.id) !== myUserUuid) ?? [];
+              const otherNames = others.map((p) => p.name).filter(Boolean).join(', ');
+              const displayTitle = ch.name?.startsWith('Order #') ? ch.name : otherNames || ch.name || 'Conversation';
+              const msgs = channelMessages(ch);
+              const lastMsg = msgs[msgs.length - 1]?.content;
               return (
                 <button
                   key={cid}
                   onClick={() => navigate(`/chat/${cid}`)}
-                  className={`w-full p-4 text-left flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${
+                  className={`w-full p-3.5 sm:p-4 text-left flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors ${
                     isSelected ? 'bg-indigo-500/10' : ''
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-indigo-600/15 text-indigo-500 font-semibold text-xs flex items-center justify-center shrink-0">
-                    {abbreviateName(ch.name || 'Chat')}
+                  <div className="w-10 h-10 rounded border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center shrink-0">
+                    {abbreviateName(displayTitle)}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-semibold text-sm truncate">{ch.name || 'Conversation'}</p>
+                      <p className="font-semibold text-sm truncate">{displayTitle}</p>
                       {lastDate && (
                         <span className="text-[11px] text-slate-400 shrink-0">{formatWhatsAppTimestamp(lastDate)}</span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 truncate mt-0.5">
-                      {ch.participants?.map((p) => p.name).filter(Boolean).join(', ') || 'Direct message'}
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      {lastMsg || (ch.name && otherNames && ch.name !== otherNames ? ch.name : 'Tap to open conversation')}
                     </p>
                   </div>
                 </button>
@@ -143,7 +148,7 @@ export const ChatPage: React.FC = () => {
         ) : (
           <>
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
-              <button onClick={() => navigate('/chat')} className="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+              <button onClick={() => navigate('/chat')} className="lg:hidden p-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="min-w-0">
@@ -161,10 +166,10 @@ export const ChatPage: React.FC = () => {
                 return (
                   <div key={m.id ?? idx} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
                     <div
-                      className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-sm ${
+                      className={`max-w-[78%] rounded px-4 py-2.5 text-sm ${
                         isMine
-                          ? 'bg-indigo-600 text-white rounded-br-sm'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-bl-sm'
+                          ? 'bg-indigo-600 text-white '
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 '
                       }`}
                     >
                       <p className="whitespace-pre-wrap break-words">{m.content}</p>
@@ -184,12 +189,12 @@ export const ChatPage: React.FC = () => {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Type a message..."
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="flex-1 px-4 py-2.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="submit"
                 disabled={!draft.trim() || sending}
-                className="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white"
+                className="p-2.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white"
               >
                 {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               </button>

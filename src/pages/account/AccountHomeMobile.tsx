@@ -34,25 +34,34 @@ type RowProps = {
   divider?: boolean;
 };
 
-const ListRow: React.FC<RowProps> = ({ icon, title, subtitle, onClick, right, divider }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    disabled={!onClick}
-    className={`w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-colors ${
-      onClick ? 'hover:bg-slate-50 dark:hover:bg-slate-800/40 active:bg-slate-100 dark:active:bg-slate-800' : 'cursor-default'
-    } ${divider ? 'border-b border-slate-200/80 dark:border-slate-800' : ''}`}
-  >
-    <div className="flex items-center gap-3 min-w-0">
-      <span className="text-slate-500 dark:text-slate-400 shrink-0">{icon}</span>
-      <div className="min-w-0">
-        <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{title}</p>
-        {subtitle && <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{subtitle}</p>}
+const ListRow: React.FC<RowProps> = ({ icon, title, subtitle, onClick, right, divider }) => {
+  const cls = `w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-colors ${
+    onClick ? 'hover:bg-slate-50 dark:hover:bg-slate-800/40 active:bg-slate-100 dark:active:bg-slate-800 cursor-pointer' : ''
+  } ${divider ? 'border-b border-slate-200/80 dark:border-slate-800' : ''}`;
+
+  const content = (
+    <>
+      <div className="flex items-center gap-3 min-w-0">
+        <span className="text-slate-500 dark:text-slate-400 shrink-0">{icon}</span>
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{title}</p>
+          {subtitle && <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{subtitle}</p>}
+        </div>
       </div>
-    </div>
-    <div className="shrink-0">{right ?? (onClick ? <ChevronRight className="w-4 h-4 text-slate-400" /> : null)}</div>
-  </button>
-);
+      <div className="shrink-0">{right ?? (onClick ? <ChevronRight className="w-4 h-4 text-slate-400" /> : null)}</div>
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={cls}>
+        {content}
+      </button>
+    );
+  }
+
+  return <div className={cls}>{content}</div>;
+};
 
 export const AccountHomeMobile: React.FC = () => {
   const { user, account, isVendorAccount, logout } = useAuth();
@@ -63,8 +72,8 @@ export const AccountHomeMobile: React.FC = () => {
   const secondaryContact = user?.phone && user?.email ? user.email : null;
 
   return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-bold tracking-tight">Account</h1>
+    <div className="space-y-3.5">
+      <h1 className="text-xl font-bold tracking-tight">Account</h1>
 
       {/* Profile Summary Card */}
       <Card
@@ -99,7 +108,7 @@ export const AccountHomeMobile: React.FC = () => {
       </Card>
 
       {/* Your account */}
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <p className="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Your account</p>
         <Card className="overflow-hidden">
           <ListRow
@@ -126,7 +135,7 @@ export const AccountHomeMobile: React.FC = () => {
       </div>
 
       {/* Business */}
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <p className="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Business</p>
         <Card className="overflow-hidden">
           {isVendorAccount ? (
@@ -148,7 +157,7 @@ export const AccountHomeMobile: React.FC = () => {
       </div>
 
       {/* Preferences */}
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <p className="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Preferences</p>
         <Card className="overflow-hidden">
           <ListRow
@@ -162,13 +171,13 @@ export const AccountHomeMobile: React.FC = () => {
             icon={<Moon className="w-4 h-4" />}
             title="Appearance"
             right={
-              <div className="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800">
+              <div className="inline-flex p-0.5 rounded bg-slate-100 dark:bg-slate-800">
                 {APPEARANCE_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
                     type="button"
                     onClick={() => setMode(opt.value)}
-                    className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                    className={`px-2 py-1 rounded text-[11px] font-medium transition-colors ${
                       mode === opt.value
                         ? 'bg-indigo-600 text-white'
                         : 'text-slate-500 dark:text-slate-400'
@@ -184,7 +193,7 @@ export const AccountHomeMobile: React.FC = () => {
       </div>
 
       {/* Support */}
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <p className="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Support</p>
         <Card className="overflow-hidden">
           <ListRow
@@ -200,7 +209,7 @@ export const AccountHomeMobile: React.FC = () => {
       <button
         type="button"
         onClick={logout}
-        className="w-full py-3 rounded-2xl border border-rose-500/25 bg-rose-500/10 text-rose-500 font-semibold text-sm flex items-center justify-center gap-2"
+        className="w-full py-3 rounded border border-rose-500/25 bg-rose-500/10 text-rose-500 font-semibold text-sm flex items-center justify-center gap-2"
       >
         <LogOut className="w-4 h-4" />
         Sign out

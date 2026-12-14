@@ -98,7 +98,7 @@ export const OrderDetailPage: React.FC = () => {
     <div className="space-y-4 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
-          <button onClick={() => navigate(-1)} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
+          <button onClick={() => navigate(-1)} className="p-2 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="min-w-0 flex-1">
@@ -113,14 +113,14 @@ export const OrderDetailPage: React.FC = () => {
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
           <Link
             to={`/orders/${id}/track`}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-2xl sm:rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded sm:rounded bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium"
           >
             <Navigation className="w-4 h-4" /> Track Live
           </Link>
           {order.driver_assigned?.user_uuid && (
             <button
               onClick={handleMessageDriver}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-2xl sm:rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded sm:rounded border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <MessageSquare className="w-4 h-4" /> Message Driver
             </button>
@@ -129,7 +129,7 @@ export const OrderDetailPage: React.FC = () => {
             <button
               disabled={busy}
               onClick={handleCancel}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-2xl sm:rounded-xl border border-rose-500/30 text-rose-500 text-sm font-medium hover:bg-rose-500/10"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded sm:rounded border border-rose-500/30 text-rose-500 text-sm font-medium hover:bg-rose-500/10"
             >
               <XCircle className="w-4 h-4" /> Cancel
             </button>
@@ -219,7 +219,7 @@ export const OrderDetailPage: React.FC = () => {
             ) : (
               <ul className="space-y-2">
                 {order.files.map((f: any) => (
-                  <li key={f.uuid ?? f.id} className="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60">
+                  <li key={f.uuid ?? f.id} className="flex items-center justify-between text-xs p-2 rounded bg-slate-50 dark:bg-slate-900/60">
                     <a href={f.url} target="_blank" rel="noreferrer" className="truncate text-indigo-500 hover:underline">
                       {f.original_filename || f.name || 'Attachment'}
                     </a>
