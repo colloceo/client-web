@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <title>Silica</title>
+  <rect width="108" height="108" fill="#0B1322"/>
+  <g fill="none" stroke="#3FD0E6" stroke-width="5" stroke-linecap="round">
+    <circle cx="33" cy="43" r="5.5"/>
+    <path d="M45.5,43 C62,43 46,65 62.5,65"/>
+  </g>
+  <circle cx="75" cy="65" r="7.5" fill="#3FD0E6"/>
+</svg>
