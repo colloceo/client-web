@@ -1,8 +1,17 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { createRequire } from 'node:module';
+
+const { buildInfo } = createRequire(import.meta.url)('./build-info.cjs');
+const build = buildInfo(process.cwd());
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(build.version),
+    __APP_COMMIT__: JSON.stringify(build.commit),
+    __APP_BUILT_AT__: JSON.stringify(build.builtAt),
+  },
   server: {
     proxy: {
       '/api': {

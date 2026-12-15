@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, MapPin, MessageSquare, Receipt, Sun, Moon, Truck } from 'lucide-react';
 import { useAppearance } from '../../contexts/AppearanceContext';
 import { Card } from '../../components/ui/Card';
+import { APP_VERSION_LABEL } from '../../utils/appVersion';
 
 const BENEFITS = [
   {
@@ -72,6 +73,7 @@ export const WelcomePage: React.FC = () => {
           <p className="text-center text-[13px] text-slate-500 dark:text-slate-400">
             By signing in you agree to Silica's terms of service.
           </p>
+          <p className="text-center text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">Silica {APP_VERSION_LABEL}</p>
         </div>
       </div>
     </div>

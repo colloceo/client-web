@@ -18,6 +18,7 @@ import { useAppearance } from '../../contexts/AppearanceContext';
 import { useSocketCluster } from '../../contexts/SocketClusterContext';
 import { abbreviateName } from '../../utils/format';
 import { InstallBanner } from './InstallBanner';
+import { APP_VERSION_LABEL } from '../../utils/appVersion';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -149,7 +150,10 @@ export const AppShell: React.FC = () => {
           </div>
 
           <footer className="hidden lg:flex mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span>© {new Date().getFullYear()} Silica • Customer Portal</span>
+            <span>
+              © {new Date().getFullYear()} Silica • Customer Portal •{' '}
+              <span className="tabular-nums" title="Version · commit · build date">{APP_VERSION_LABEL}</span>
+            </span>
             <div className="flex items-center gap-4">
               <Link to="/orders" className="hover:text-slate-900 dark:hover:text-white">Orders</Link>
               <Link to="/account/support" className="hover:text-slate-900 dark:hover:text-white">Support</Link>

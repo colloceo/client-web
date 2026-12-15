@@ -18,6 +18,7 @@ import { useAppearance, ThemeMode } from '../../contexts/AppearanceContext';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { abbreviateName } from '../../utils/format';
+import { APP_VERSION_LABEL } from '../../utils/appVersion';
 
 const APPEARANCE_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: 'system', label: 'System' },
@@ -214,6 +215,10 @@ export const AccountHomeMobile: React.FC = () => {
         <LogOut className="w-4 h-4" />
         Sign out
       </button>
+
+      <p className="text-center text-xs text-slate-500 tabular-nums" title="Version · commit · build date">
+        Silica {APP_VERSION_LABEL}
+      </p>
     </div>
   );
 };
