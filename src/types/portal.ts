@@ -225,10 +225,13 @@ export interface ServiceQuote {
 }
 
 export interface PendingAction {
-  type: 'invoice' | 'issue' | string;
-  id: string;
+  /** The server sends 'billing' or 'support'. */
+  type: 'billing' | 'support' | 'invoice' | 'issue' | string;
+  id?: string;
   title: string;
   subtitle?: string;
+  description?: string;
+  icon?: string;
   route?: string;
 }
 

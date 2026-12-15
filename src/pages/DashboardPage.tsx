@@ -11,6 +11,7 @@ import {
   AlertCircle,
   MapPin,
 } from 'lucide-react';
+import type { PendingAction } from '../types/portal';
 import useDashboard, { DashboardData } from '../hooks/use-dashboard';
 import { useAuth } from '../contexts/AuthContext';
 import { Card } from '../components/ui/Card';
@@ -19,6 +20,16 @@ import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { EmptyState } from '../components/ui/EmptyState';
 import { orderIdentifier, stageLabel } from '../utils/orderStatus';
 import { formatMoneyRaw } from '../utils/format';
+
+/**
+ * Where a pending action leads. The server sends type 'billing' (unpaid invoices) or 'support'
+ * (open tickets), usually without an id, so map by type and only deep-link when there is an id.
+ */
+function pendingActionPath(act: PendingAction): string {
+  const billing = act.type === 'billing' || act.type === 'invoice' || act.type === 'invoices';
+  const base = billing ? '/account/invoices' : '/account/support';
+  return act.id ? `${base}/${act.id}` : base;
+}
 
 export const DashboardPage: React.FC = () => {
   const { load } = useDashboard();
@@ -123,15 +134,17 @@ export const DashboardPage: React.FC = () => {
             <span>Action Required ({data.pendingActions.length})</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            {data.pendingActions.map((act) => (
+            {data.pendingActions.map((act, i) => (
               <div
-                key={act.id}
-                onClick={() => navigate(act.type === 'invoice' ? `/account/invoices/${act.id}` : `/account/support/${act.id}`)}
+                key={act.id ?? `${act.type}-${i}`}
+                onClick={() => navigate(pendingActionPath(act))}
                 className="p-3 rounded bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between cursor-pointer hover:border-indigo-500/40"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate">{act.title}</p>
-                  {act.subtitle && <p className="text-xs text-slate-500 truncate">{act.subtitle}</p>}
+                  {(act.subtitle ?? act.description) && (
+                    <p className="text-xs text-slate-500 truncate">{act.subtitle ?? act.description}</p>
+                  )}
                 </div>
                 <ArrowRight className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
               </div>
