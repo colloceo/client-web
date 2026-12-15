@@ -70,7 +70,7 @@ export const LoginPage: React.FC = () => {
                 value={identity}
                 onChange={(e) => setIdentity(e.target.value)}
                 placeholder="you@company.com or +2547..."
-                className="w-full pl-10 pr-4 py-2.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
           </div>
