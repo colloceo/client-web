@@ -9,6 +9,7 @@ import { Badge } from '../components/ui/Badge';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { stageLabel, statusLabel } from '../utils/orderStatus';
 import { formatEta } from '../utils/format';
+import { resourceIdentifier } from '../utils/identifier';
 
 function toLatLng(point?: GeoPoint | null) {
   if (!point?.coordinates || point.coordinates.length < 2) return null;
@@ -303,7 +304,7 @@ export const TrackOrderPage: React.FC = () => {
           )}
 
           <Link
-            to={`/orders/${order.id}`}
+            to={`/orders/${resourceIdentifier(order) ?? id}`}
             className="mt-6 flex items-center justify-between rounded border border-slate-200 px-3.5 py-3 text-sm font-medium hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
           >
             Order details
