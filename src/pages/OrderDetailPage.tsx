@@ -106,11 +106,13 @@ export const OrderDetailPage: React.FC = () => {
               <h1 className="text-base sm:text-xl lg:text-2xl font-bold break-all">Order #{tracking}</h1>
               <Badge label={stageLabel(order, order.tracker_data)} status={order.status} />
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">Created {new Date(order.created_at).toLocaleString()}</p>
+            {order.created_at && !Number.isNaN(new Date(order.created_at).getTime()) && (
+              <p className="text-xs text-slate-500 mt-0.5">Created {new Date(order.created_at).toLocaleString()}</p>
+            )}
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">
           <Link
             to={`/orders/${id}/track`}
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded sm:rounded bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium"
@@ -137,11 +139,11 @@ export const OrderDetailPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 sm:gap-6">
         {/* Route & Driver */}
-        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
-          <Card className="p-4 sm:p-5 space-y-4">
-            <h2 className="font-semibold text-base">Route Details</h2>
+        <div className="lg:col-span-2 sm:space-y-6">
+          <Card flat className="px-4 py-4 sm:p-5 space-y-4">
+            <h2 className="font-semibold text-sm sm:text-base">Route Details</h2>
             <div className="space-y-4">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
@@ -170,8 +172,8 @@ export const OrderDetailPage: React.FC = () => {
           </Card>
 
           {/* Tracking Timeline */}
-          <Card className="p-5 space-y-4">
-            <h2 className="font-semibold text-base">Activity Timeline</h2>
+          <Card flat className="px-4 py-4 sm:p-5 space-y-4">
+            <h2 className="font-semibold text-sm sm:text-base">Activity Timeline</h2>
             {!order.tracking_statuses?.length ? (
               <p className="text-sm text-slate-500">No tracking updates recorded yet.</p>
             ) : (
@@ -192,9 +194,9 @@ export const OrderDetailPage: React.FC = () => {
         </div>
 
         {/* Sidebar: Driver & Attachments */}
-        <div className="space-y-6">
-          <Card className="p-5 space-y-3">
-            <h2 className="font-semibold text-base">Assigned Driver</h2>
+        <div className="sm:space-y-6">
+          <Card flat className="px-4 py-4 sm:p-5 space-y-3">
+            <h2 className="font-semibold text-sm sm:text-base">Assigned Driver</h2>
             {order.driver_assigned ? (
               <div className="space-y-1">
                 <p className="text-sm font-semibold">{order.driver_assigned.name}</p>
@@ -205,9 +207,9 @@ export const OrderDetailPage: React.FC = () => {
             )}
           </Card>
 
-          <Card className="p-5 space-y-4">
+          <Card flat className="px-4 py-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold text-base">Files</h2>
+              <h2 className="font-semibold text-sm sm:text-base">Files</h2>
               <label className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
                 <Upload className="w-3.5 h-3.5" />
                 Upload

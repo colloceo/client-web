@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { APIProvider, Map, Marker, useMap } from '@vis.gl/react-google-maps';
 import { config } from '../../utils/config';
 import { useAppearance } from '../../contexts/AppearanceContext';
 import { MAP_DARK_STYLE, MAP_LIGHT_STYLE } from '../../theme/mapStyle';
 import { decodePolyline } from '../../utils/polyline';
+import { fetchRoadRoute } from '../../utils/route';
 
 type LatLng = { lat: number; lng: number };
 type Padding = { top: number; right: number; bottom: number; left: number };
@@ -101,8 +102,21 @@ export const OrderMap: React.FC<OrderMapProps> = ({
     }
   }, [encodedPolyline]);
 
+  // No route from the server yet (e.g. while booking): ask the road router for one.
+  const [roadRoute, setRoadRoute] = useState<LatLng[]>([]);
+  const routeKey = !route.length && pickup && dropoff ? `${pickup.lat},${pickup.lng};${dropoff.lat},${dropoff.lng}` : '';
+  useEffect(() => {
+    setRoadRoute([]);
+    if (!routeKey || !pickup || !dropoff) return;
+    const ctl = new AbortController();
+    fetchRoadRoute([pickup, dropoff], ctl.signal).then((r) => !ctl.signal.aborted && setRoadRoute(r));
+    return () => ctl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routeKey]);
+  const shownRoute = route.length >= 2 ? route : roadRoute;
+
   const pins = useMemo(() => [pickup, dropoff, driver].filter(Boolean) as LatLng[], [pickup, dropoff, driver]);
-  const fitPoints = useMemo(() => (route.length ? [...route, ...pins] : pins), [route, pins]);
+  const fitPoints = useMemo(() => (shownRoute.length ? [...shownRoute, ...pins] : pins), [shownRoute, pins]);
   const straight = useMemo(() => (pickup && dropoff ? [pickup, dropoff] : []), [pickup, dropoff]);
   const pad: Padding = { top: 48, right: 48, bottom: 48, left: 48, ...padding };
 
@@ -133,8 +147,8 @@ export const OrderMap: React.FC<OrderMapProps> = ({
           className="w-full h-full"
         >
           <FitToPoints points={fitPoints} padding={pad} recenterKey={recenterKey} />
-          {route.length >= 2 ? (
-            <RouteLine points={route} dashed={false} isDark={isDark} />
+          {shownRoute.length >= 2 ? (
+            <RouteLine points={shownRoute} dashed={false} isDark={isDark} />
           ) : (
             straight.length === 2 && <RouteLine points={straight} dashed isDark={isDark} />
           )}

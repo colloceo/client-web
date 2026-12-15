@@ -13,10 +13,10 @@ import { resourceIdentifier } from '../utils/identifier';
 
 type Step = 1 | 2 | 3;
 
-const STEPS: { num: Step; label: string }[] = [
-  { num: 1, label: 'Route' },
-  { num: 2, label: 'Service & Timing' },
-  { num: 3, label: 'Review' },
+const STEPS: { num: Step; label: string; short: string }[] = [
+  { num: 1, label: 'Route', short: 'Route' },
+  { num: 2, label: 'Service & Timing', short: 'Timing' },
+  { num: 3, label: 'Review', short: 'Review' },
 ];
 
 export const NewOrderPage: React.FC = () => {
@@ -136,14 +136,14 @@ export const NewOrderPage: React.FC = () => {
     <div className="space-y-3 sm:space-y-5">
       <div>
         <h1 className="text-xl sm:text-2xl font-bold tracking-tight">New Delivery</h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p className="hidden sm:block text-sm text-slate-500 dark:text-slate-400">
           Step {step} of 3 — {STEPS.find((s) => s.num === step)?.label}
         </p>
       </div>
 
       {/* Step Indicator */}
       <div className="grid grid-cols-3 gap-2">
-        {STEPS.map(({ num, label }) => {
+        {STEPS.map(({ num, label, short }) => {
           const isCurrent = step === num;
           const isDone = step > num;
           const clickable = num === 1 || (num === 2 && canProceedStep1) || (num === 3 && canProceedStep1);
@@ -153,7 +153,8 @@ export const NewOrderPage: React.FC = () => {
               type="button"
               disabled={!clickable}
               onClick={() => clickable && setStep(num)}
-              className={`px-3 py-2 rounded text-xs font-medium border text-left transition-colors flex items-center gap-2 ${
+              aria-current={isCurrent ? 'step' : undefined}
+              className={`px-2.5 py-2 rounded text-xs font-medium border text-left transition-colors flex items-center gap-1.5 sm:px-3 sm:gap-2 ${
                 isCurrent
                   ? 'border-indigo-500 bg-indigo-600/15 text-indigo-600 dark:text-indigo-400'
                   : isDone
@@ -162,7 +163,8 @@ export const NewOrderPage: React.FC = () => {
               }`}
             >
               <span className="font-bold">{isDone ? '✓' : `${num}.`}</span>
-              <span className="truncate">{label}</span>
+              <span className="truncate sm:hidden">{short}</span>
+              <span className="hidden truncate sm:inline">{label}</span>
             </button>
           );
         })}

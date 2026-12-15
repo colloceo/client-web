@@ -70,9 +70,9 @@ export const NotificationsPage: React.FC = () => {
         )}
       </div>
 
-      <div className="space-y-4">
+      <div className="sm:space-y-4">
         {PREF_GROUPS.map((group) => (
-          <Card key={group.title} className="p-5 space-y-3">
+          <Card flat key={group.title} className="px-4 py-4 sm:p-5 space-y-3">
             <h2 className="font-semibold text-sm text-slate-500 uppercase tracking-wider">{group.title}</h2>
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
               {group.items.map(({ key, label }) => {
