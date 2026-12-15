@@ -46,7 +46,7 @@ export const InstallBanner: React.FC = () => {
   }, []);
 
   // iOS never fires beforeinstallprompt, so it gets instructions instead of an Install button.
-  const canShow = ready && !hidden && (ios || !!promptEvent) && !location.pathname.startsWith('/chat/');
+  const canShow = ready && !hidden && (ios || !!promptEvent) && !location.pathname.startsWith('/chat/') && !location.pathname.endsWith('/track');
   if (!canShow) return null;
 
   const dismiss = () => {
