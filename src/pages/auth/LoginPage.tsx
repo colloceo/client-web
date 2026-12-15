@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, ArrowRight, ArrowLeft, Loader2, Sun, Moon, ShieldCheck } from 'lucide-react';
+import { Mail, ArrowRight, ArrowLeft, Loader2, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { useAppearance } from '../../contexts/AppearanceContext';
-import { Card } from '../../components/ui/Card';
+import { AuthLayout, useLogoSrc } from '../../components/layout/AuthLayout';
 
 export const LoginPage: React.FC = () => {
   const [identity, setIdentity] = useState('');
   const [error, setError] = useState<string | null>(null);
   const { requestLoginCode, isAuthenticating } = useAuth();
-  const { isDark, toggleTheme } = useAppearance();
+  const logoSrc = useLogoSrc();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -28,16 +27,8 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-[#0b101b] relative">
-      <button
-        onClick={toggleTheme}
-        aria-label="Toggle theme"
-        className="absolute top-4 right-4 p-2.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
-      >
-        {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-      </button>
-
-      <Card className="w-full max-w-md p-6 sm:p-8">
+    <AuthLayout>
+      <div>
         <button
           type="button"
           onClick={() => navigate('/welcome')}
@@ -47,11 +38,11 @@ export const LoginPage: React.FC = () => {
           Back
         </button>
 
-        <div className="flex flex-col items-center text-center mb-8">
+        <div className="flex flex-col items-center text-center mb-8 lg:items-start lg:text-left">
           <img
-            src={isDark ? '/brand/silica-mark.svg' : '/brand/silica-mark-light.svg'}
+            src={logoSrc}
             alt="Silica"
-            className="h-12 w-12 mb-4"
+            className="h-12 w-12 mb-4 lg:hidden"
           />
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Welcome to Silica
@@ -113,7 +104,7 @@ export const LoginPage: React.FC = () => {
             )}
           </button>
         </form>
-      </Card>
-    </div>
+      </div>
+    </AuthLayout>
   );
 };

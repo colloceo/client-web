@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, ArrowLeft, Loader2, RefreshCw } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { Card } from '../../components/ui/Card';
+import { AuthLayout } from '../../components/layout/AuthLayout';
 
 const CODE_LENGTH = 6;
 
@@ -81,8 +81,8 @@ export const TwoFaPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[100dvh] flex items-center justify-center p-4 bg-slate-50 dark:bg-[#0b101b]">
-      <Card className="w-full max-w-md p-6 sm:p-8">
+    <AuthLayout>
+      <div>
         <button
           onClick={handleBack}
           className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white mb-6"
@@ -91,10 +91,8 @@ export const TwoFaPage: React.FC = () => {
           Back to login
         </button>
 
-        <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-12 h-12 rounded bg-indigo-500/15 text-indigo-500 flex items-center justify-center mb-4">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
+        <div className="flex flex-col items-center text-center mb-6 lg:items-start lg:text-left">
+          <ShieldCheck className="w-9 h-9 mb-4 text-indigo-500" aria-hidden="true" />
           <h1 className="text-xl font-bold text-slate-900 dark:text-white">Enter verification code</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             We sent a one-time code to <span className="font-medium text-slate-800 dark:text-slate-200">{pendingTwoFa?.identity}</span>
@@ -177,7 +175,7 @@ export const TwoFaPage: React.FC = () => {
             {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
           </button>
         </div>
-      </Card>
-    </div>
+      </div>
+    </AuthLayout>
   );
 };
