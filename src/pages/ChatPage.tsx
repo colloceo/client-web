@@ -208,9 +208,7 @@ export const ChatPage: React.FC = () => {
 
           {channels && channels.length === 0 && (
             <div className="flex flex-col items-center text-center gap-3 py-14 px-5">
-              <div className="w-[60px] h-[60px] rounded-full bg-indigo-500/15 flex items-center justify-center mb-1">
-                <MessageSquare className="w-6 h-6 text-indigo-500" />
-              </div>
+              <MessageSquare className="w-9 h-9 text-indigo-500 mb-1" aria-hidden="true" />
               <p className="text-[17px] font-bold text-slate-900 dark:text-white">No messages yet</p>
               <p className="text-[13px] leading-[18px] text-slate-500 dark:text-slate-400 max-w-[280px]">
                 When a courier is assigned to your delivery, you can message them directly from here or the live tracking map.

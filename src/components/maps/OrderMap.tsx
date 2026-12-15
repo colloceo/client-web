@@ -93,14 +93,17 @@ export const OrderMap: React.FC<OrderMapProps> = ({
   const dropoff = validPoint(rawDropoff);
   const driver = validPoint(rawDriver);
 
+  // The server's route is only meaningful when the order's stops have real locations. Stops saved
+  // without coordinates (0,0) still get a "route" snapped to some far-away road: a bogus line.
+  const routeTrusted = !!dropoff && (!!pickup || !!driver);
   const route = useMemo(() => {
-    if (!encodedPolyline) return [];
+    if (!encodedPolyline || !routeTrusted) return [];
     try {
       return decodePolyline(encodedPolyline).filter((p) => validPoint(p));
     } catch {
       return [];
     }
-  }, [encodedPolyline]);
+  }, [encodedPolyline, routeTrusted]);
 
   // No route from the server yet (e.g. while booking): ask the road router for one.
   const [roadRoute, setRoadRoute] = useState<LatLng[]>([]);

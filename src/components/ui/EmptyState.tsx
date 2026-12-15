@@ -10,7 +10,7 @@ type EmptyStateProps = {
 export const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, description, action }) => (
   <div className="flex flex-col items-center justify-center text-center py-12 px-4">
     {icon && (
-      <div className="w-12 h-12 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-400 flex items-center justify-center mb-4">
+      <div className="mb-3 text-indigo-500 dark:text-indigo-400 [&>svg]:w-8 [&>svg]:h-8" aria-hidden="true">
         {icon}
       </div>
     )}
