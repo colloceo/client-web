@@ -49,7 +49,7 @@ export const LoginPage: React.FC = () => {
 
         <div className="flex flex-col items-center text-center mb-8">
           <img
-            src={isDark ? '/brand/silica-mark-light.svg' : '/brand/silica-mark.svg'}
+            src={isDark ? '/brand/silica-mark.svg' : '/brand/silica-mark-light.svg'}
             alt="Silica"
             className="h-12 w-12 mb-4"
           />

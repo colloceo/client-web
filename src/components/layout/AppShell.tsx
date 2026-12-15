@@ -36,7 +36,7 @@ export const AppShell: React.FC = () => {
   const location = useLocation();
   const isDashboard = location.pathname === '/';
 
-  const logoSrc = isDark ? '/brand/silica-mark-light.svg' : '/brand/silica-mark.svg';
+  const logoSrc = isDark ? '/brand/silica-mark.svg' : '/brand/silica-mark-light.svg';
 
   return (
     <div className="min-h-[100dvh] flex bg-slate-50 dark:bg-[#0b101b] text-slate-900 dark:text-slate-100">
