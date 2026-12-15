@@ -17,7 +17,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['brand/silica-app-icon.svg', 'brand/silica-mark.svg', 'brand/silica-mark-light.svg'],
+      includeAssets: [
+        'brand/silica-app-icon.svg',
+        'brand/silica-mark.svg',
+        'brand/silica-mark-light.svg',
+        'brand/apple-touch-icon.png',
+        'brand/splash-silica.png',
+      ],
       manifest: {
         name: 'Silica Customer Portal',
         short_name: 'Silica',
@@ -27,12 +33,10 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/',
         icons: [
-          {
-            src: '/brand/silica-app-icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any maskable',
-          },
+          { src: '/brand/silica-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/brand/silica-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/brand/silica-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/brand/silica-app-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
       workbox: {

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import usePortal from './use-portal';
-import type { ChatChannel, ChatMessage } from '../types/portal';
+import type { ChatChannel, ChatMessage, ChatParticipant } from '../types/portal';
 
 export function channelMessages(channel: ChatChannel | null | undefined): ChatMessage[] {
   if (!channel) return [];
@@ -36,16 +36,36 @@ const useChat = () => {
     [coreRequest]
   );
 
+  const currentParticipant = useCallback(
+    (channel: ChatChannel, userUuid?: string): ChatParticipant | undefined =>
+      channel.participants?.find((p) => p.user_uuid === userUuid),
+    []
+  );
+
+  // Never falls back to the customer themselves: a room where they are alone has no "other side".
+  const otherParticipant = useCallback(
+    (channel: ChatChannel, userUuid?: string): ChatParticipant | undefined =>
+      channel.participants?.find((p) => p.user_uuid !== userUuid),
+    []
+  );
+
+  // sender_uuid is the sender's chat participant id, not their user uuid.
   const sendMessage = useCallback(
-    (channelId: string, content: string): Promise<ChatMessage> =>
+    (channelId: string, content: string, senderParticipantId?: string): Promise<ChatMessage> =>
       coreRequest('chat-messages', {
         method: 'POST',
-        body: { chatMessage: { chat_channel_uuid: channelId, content } },
+        body: {
+          chatMessage: {
+            chat_channel_uuid: channelId,
+            content,
+            ...(senderParticipantId ? { sender_uuid: senderParticipantId } : {}),
+          },
+        },
       }).then((res: any) => unwrap(res, 'chat_message', 'chatMessage')),
     [coreRequest]
   );
 
-  return { getChannels, getChannel, createChannel, sendMessage };
+  return { getChannels, getChannel, createChannel, sendMessage, currentParticipant, otherParticipant };
 };
 
 export default useChat;

@@ -17,6 +17,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useAppearance } from '../../contexts/AppearanceContext';
 import { useSocketCluster } from '../../contexts/SocketClusterContext';
 import { abbreviateName } from '../../utils/format';
+import { InstallBanner } from './InstallBanner';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -37,7 +38,7 @@ export const AppShell: React.FC = () => {
   const logoSrc = isDark ? '/brand/silica-mark-light.svg' : '/brand/silica-mark.svg';
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-[#0b101b] text-slate-900 dark:text-slate-100">
+    <div className="min-h-[100dvh] flex bg-slate-50 dark:bg-[#0b101b] text-slate-900 dark:text-slate-100">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 border-r border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0f1626] z-30">
         <div className="h-16 px-5 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800/80">
@@ -142,12 +143,12 @@ export const AppShell: React.FC = () => {
         </header>
 
         {/* Page Body + Footer */}
-        <main className="flex-1 flex flex-col px-2.5 py-2.5 sm:p-4 lg:p-8 pb-20 lg:pb-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 flex flex-col px-2.5 pt-2.5 pb-20 sm:px-4 sm:pt-4 lg:p-8 max-w-7xl w-full mx-auto">
           <div className="flex-1">
             <Outlet />
           </div>
 
-          <footer className="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <footer className="hidden lg:flex mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span>© {new Date().getFullYear()} Silica • Customer Portal</span>
             <div className="flex items-center gap-4">
               <Link to="/orders" className="hover:text-slate-900 dark:hover:text-white">Orders</Link>
@@ -176,6 +177,8 @@ export const AppShell: React.FC = () => {
           </NavLink>
         ))}
       </nav>
+
+      <InstallBanner />
     </div>
   );
 };

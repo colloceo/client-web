@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, ArrowLeft, Loader2, RefreshCw } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { Card } from '../../components/ui/Card';
+
+const CODE_LENGTH = 6;
 
 export const TwoFaPage: React.FC = () => {
   const { pendingTwoFa, verifyTwoFa, resendTwoFa, invalidateTwoFa, isVerifyingTwoFa } = useAuth();
@@ -10,6 +12,9 @@ export const TwoFaPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(30);
   const [resending, setResending] = useState(false);
+  const [focused, setFocused] = useState(true);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const lastSubmitted = useRef<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -24,19 +29,37 @@ export const TwoFaPage: React.FC = () => {
     return () => clearTimeout(t);
   }, [cooldown]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!code.trim()) {
-      setError('Enter the verification code.');
+  const submitCode = async (value: string) => {
+    if (isVerifyingTwoFa) return;
+    if (value.length !== CODE_LENGTH) {
+      setError(`Enter the ${CODE_LENGTH}-digit verification code.`);
       return;
     }
+    lastSubmitted.current = value;
     setError(null);
     try {
-      await verifyTwoFa(code.trim());
+      await verifyTwoFa(value);
       navigate('/', { replace: true });
     } catch (err: any) {
       setError(err?.message || 'Invalid verification code.');
+      setCode('');
+      inputRef.current?.focus();
     }
+  };
+
+  const handleChange = (raw: string) => {
+    const cleaned = raw.replace(/\D/g, '').slice(0, CODE_LENGTH);
+    setCode(cleaned);
+    if (error) setError(null);
+    if (cleaned.length < CODE_LENGTH) lastSubmitted.current = null;
+    if (cleaned.length === CODE_LENGTH && lastSubmitted.current !== cleaned) {
+      void submitCode(cleaned);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void submitCode(code);
   };
 
   const handleResend = async () => {
@@ -58,7 +81,7 @@ export const TwoFaPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50 dark:bg-[#0b101b]">
+    <div className="min-h-[100dvh] flex items-center justify-center p-4 bg-slate-50 dark:bg-[#0b101b]">
       <Card className="w-full max-w-md p-6 sm:p-8">
         <button
           onClick={handleBack}
@@ -79,15 +102,47 @@ export const TwoFaPage: React.FC = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            inputMode="numeric"
-            autoFocus
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="Enter 6-digit code"
-            className="w-full text-center tracking-[0.35em] text-lg font-semibold py-3 px-4 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+          <div className="relative" onClick={() => inputRef.current?.focus()}>
+            <input
+              ref={inputRef}
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]*"
+              maxLength={CODE_LENGTH}
+              autoFocus
+              value={code}
+              disabled={isVerifyingTwoFa}
+              onChange={(e) => handleChange(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              aria-label={`${CODE_LENGTH}-digit verification code`}
+              className="absolute inset-0 w-full h-full opacity-0 cursor-text text-base"
+            />
+            <div className="flex justify-between gap-2 sm:gap-3" aria-hidden="true">
+              {Array.from({ length: CODE_LENGTH }).map((_, index) => {
+                const digit = code[index] ?? '';
+                const isCurrent =
+                  focused && (code.length === index || (code.length === CODE_LENGTH && index === CODE_LENGTH - 1));
+                return (
+                  <div
+                    key={index}
+                    className={`flex-1 aspect-square max-w-[3.25rem] flex items-center justify-center rounded border text-xl font-semibold transition-colors ${
+                      error
+                        ? 'border-rose-500/60'
+                        : isCurrent
+                          ? 'border-indigo-500 ring-2 ring-indigo-500/40'
+                          : digit
+                            ? 'border-slate-300 dark:border-slate-600'
+                            : 'border-slate-200 dark:border-slate-700'
+                    } bg-slate-50 dark:bg-slate-900/70 text-slate-900 dark:text-white`}
+                  >
+                    {digit || (isCurrent ? <span className="w-px h-6 bg-indigo-500 animate-pulse" /> : null)}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
           {error && (
             <div className="p-3 rounded bg-rose-500/10 border border-rose-500/25 text-xs text-rose-600 dark:text-rose-400">
@@ -97,7 +152,7 @@ export const TwoFaPage: React.FC = () => {
 
           <button
             type="submit"
-            disabled={isVerifyingTwoFa}
+            disabled={isVerifyingTwoFa || code.length !== CODE_LENGTH}
             className="w-full py-2.5 px-4 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors"
           >
             {isVerifyingTwoFa ? (

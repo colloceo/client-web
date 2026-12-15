@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { SocketClusterProvider } from './contexts/SocketClusterContext';
 import { AppShell } from './components/layout/AppShell';
 import { LoginPage } from './pages/auth/LoginPage';
+import { WelcomePage } from './pages/auth/WelcomePage';
 import { TwoFaPage } from './pages/auth/TwoFaPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { OrdersPage } from './pages/OrdersPage';
@@ -23,7 +24,7 @@ import { SupportPage } from './pages/account/SupportPage';
 
 const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated } = useAuth();
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (!isAuthenticated) return <Navigate to="/welcome" replace />;
   return <>{children}</>;
 };
 
@@ -40,6 +41,14 @@ export function App() {
         <SocketClusterProvider>
           <BrowserRouter>
             <Routes>
+              <Route
+                path="/welcome"
+                element={
+                  <GuestOnly>
+                    <WelcomePage />
+                  </GuestOnly>
+                }
+              />
               <Route
                 path="/login"
                 element={

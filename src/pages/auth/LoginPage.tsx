@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, ArrowRight, Loader2, Sun, Moon } from 'lucide-react';
+import { Mail, ArrowRight, ArrowLeft, Loader2, Sun, Moon, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useAppearance } from '../../contexts/AppearanceContext';
 import { Card } from '../../components/ui/Card';
@@ -28,7 +28,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-[#0b101b] relative">
+    <div className="min-h-[100dvh] flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-[#0b101b] relative">
       <button
         onClick={toggleTheme}
         aria-label="Toggle theme"
@@ -38,6 +38,15 @@ export const LoginPage: React.FC = () => {
       </button>
 
       <Card className="w-full max-w-md p-6 sm:p-8">
+        <button
+          type="button"
+          onClick={() => navigate('/welcome')}
+          className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white mb-6"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back
+        </button>
+
         <div className="flex flex-col items-center text-center mb-8">
           <img
             src={isDark ? '/brand/silica-mark-light.svg' : '/brand/silica-mark.svg'}
@@ -45,10 +54,10 @@ export const LoginPage: React.FC = () => {
             className="h-12 w-12 mb-4"
           />
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Sign in to Silica
+            Welcome to Silica
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
-            Enter your email or phone number to receive a one-time login code.
+            Enter your email or phone number to access your deliveries, shipments, and account.
           </p>
         </div>
 
@@ -61,6 +70,11 @@ export const LoginPage: React.FC = () => {
               <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
+                inputMode="email"
+                autoComplete="username"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 autoFocus
                 value={identity}
                 onChange={(e) => setIdentity(e.target.value)}
@@ -69,6 +83,11 @@ export const LoginPage: React.FC = () => {
               />
             </div>
           </div>
+
+          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            Passwordless sign in with a secure one-time verification code.
+          </p>
 
           {error && (
             <div className="p-3 rounded bg-rose-500/10 border border-rose-500/25 text-xs text-rose-600 dark:text-rose-400">
