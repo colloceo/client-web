@@ -37,8 +37,8 @@ export default defineConfig({
         name: 'Silica Customer Portal',
         short_name: 'Silica',
         description: 'Track deliveries, create orders, chat with drivers, and manage your Silica account.',
-        theme_color: '#0b101b',
-        background_color: '#0b101b',
+        theme_color: '#f8fafc',
+        background_color: '#f8fafc',
         display: 'standalone',
         start_url: '/',
         icons: [
