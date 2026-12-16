@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Bell, Check } from 'lucide-react';
 import useNotificationPreferences from '../hooks/use-notification-preferences';
+import { useWebPush } from '../hooks/use-web-push';
 import type { NotificationPreferences } from '../types/portal';
 import { Card } from '../components/ui/Card';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
@@ -33,6 +34,7 @@ const PREF_GROUPS: { title: string; items: { key: keyof NotificationPreferences;
 /** Notification switches, saved as they change. Used on the page and in the phone sheet. */
 export const NotificationPreferencesPanel: React.FC<{ plain?: boolean }> = ({ plain = false }) => {
   const { getPreferences, savePreferences } = useNotificationPreferences();
+  const push = useWebPush();
   const [prefs, setPrefs] = useState<NotificationPreferences>({});
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
@@ -62,6 +64,39 @@ export const NotificationPreferencesPanel: React.FC<{ plain?: boolean }> = ({ pl
 
   return (
     <div className={plain ? 'space-y-5' : 'sm:space-y-4'}>
+      <Card className={plain ? 'p-4' : ''}>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
+            <Bell className="mt-0.5 w-4 h-4 shrink-0 text-indigo-500" />
+            <div className="min-w-0">
+              <p className="text-sm font-semibold">Browser push notifications</p>
+              <p className="text-xs text-slate-500">
+                {push.state === 'denied'
+                  ? 'Blocked in browser settings. Allow notifications for this site to enable.'
+                  : push.state === 'unavailable'
+                    ? 'Not supported in this browser.'
+                    : push.state === 'on'
+                      ? 'Enabled on this device for order updates and messages.'
+                      : 'Get instant alerts on this device when your order status changes.'}
+              </p>
+              {push.error && <p className="mt-1 text-xs text-rose-500">{push.error}</p>}
+            </div>
+          </div>
+          {push.state === 'on' || push.state === 'off' ? (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={push.state === 'on'}
+              aria-label="Browser push notifications"
+              disabled={push.busy}
+              onClick={() => (push.state === 'on' ? void push.disable() : void push.enable())}
+              className={`w-11 h-6 shrink-0 rounded-full transition-colors p-0.5 ${push.state === 'on' ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'}`}
+            >
+              <div className={`w-5 h-5 rounded-full bg-white transition-transform ${push.state === 'on' ? 'translate-x-5' : 'translate-x-0'}`} />
+            </button>
+          ) : null}
+        </div>
+      </Card>
       <p aria-live="polite" className={`min-h-4 text-right text-xs font-medium ${failed ? 'text-rose-500' : 'text-emerald-500'} ${plain ? '-mb-3' : 'sm:-mb-2'}`}>
         {failed ? "Couldn't save. Try again." : saved ? (
           <span className="inline-flex items-center gap-1">
