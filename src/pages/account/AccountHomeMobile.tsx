@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   User,
@@ -19,6 +19,11 @@ import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { abbreviateName } from '../../utils/format';
 import { APP_VERSION_LABEL } from '../../utils/appVersion';
+import { BottomSheet } from '../../components/ui/BottomSheet';
+import { NotificationPreferencesPanel } from '../NotificationsPage';
+import { BusinessUpgradeForm, ProfileForm } from './ProfileForms';
+
+type SheetName = 'profile' | 'notifications' | 'business' | 'signout';
 
 const APPEARANCE_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: 'system', label: 'System' },
@@ -68,6 +73,9 @@ export const AccountHomeMobile: React.FC = () => {
   const { user, account, isVendorAccount, logout } = useAuth();
   const { mode, setMode } = useAppearance();
   const navigate = useNavigate();
+  // Short, single-purpose settings open as sheets; lists with their own navigation stay pages.
+  const [sheet, setSheet] = useState<SheetName | null>(null);
+  const close = () => setSheet(null);
 
   const contactLine = user?.phone || user?.email || 'No contact information';
   const secondaryContact = user?.phone && user?.email ? user.email : null;
@@ -78,7 +86,7 @@ export const AccountHomeMobile: React.FC = () => {
 
       {/* Profile Summary Card */}
       <Card
-        onClick={() => navigate('/account/profile')}
+        onClick={() => setSheet('profile')}
         className="p-4 flex items-center gap-3.5 cursor-pointer active:scale-[0.99] transition-transform"
       >
         <div className="w-16 h-16 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden shrink-0 text-slate-500 dark:text-slate-300 font-bold text-lg">
@@ -151,7 +159,7 @@ export const AccountHomeMobile: React.FC = () => {
               icon={<Building2 className="w-4 h-4" />}
               title="Switch to a company account"
               subtitle="Corporate billing & multi-user dispatch"
-              onClick={() => navigate('/account/profile')}
+              onClick={() => setSheet('business')}
             />
           )}
         </Card>
@@ -165,7 +173,7 @@ export const AccountHomeMobile: React.FC = () => {
             icon={<Bell className="w-4 h-4" />}
             title="Notifications"
             subtitle="Delivery alerts & messages"
-            onClick={() => navigate('/account/notifications')}
+            onClick={() => setSheet('notifications')}
             divider
           />
           <ListRow
@@ -209,7 +217,7 @@ export const AccountHomeMobile: React.FC = () => {
       {/* Sign out */}
       <button
         type="button"
-        onClick={logout}
+        onClick={() => setSheet('signout')}
         className="w-full py-3 rounded border border-rose-500/25 bg-rose-500/10 text-rose-500 font-semibold text-sm flex items-center justify-center gap-2"
       >
         <LogOut className="w-4 h-4" />
@@ -219,6 +227,38 @@ export const AccountHomeMobile: React.FC = () => {
       <p className="text-center text-xs text-slate-500 tabular-nums" title="Version · commit · build date">
         Silica {APP_VERSION_LABEL}
       </p>
+
+      <BottomSheet open={sheet === 'profile'} onClose={close} title="Edit profile">
+        <ProfileForm compact onSaved={close} />
+      </BottomSheet>
+
+      <BottomSheet open={sheet === 'notifications'} onClose={close} title="Notifications" description="Choose which alerts you want to receive.">
+        <NotificationPreferencesPanel plain />
+      </BottomSheet>
+
+      <BottomSheet
+        open={sheet === 'business'}
+        onClose={close}
+        title="Switch to a company account"
+        description="Turn this personal account into a business account."
+      >
+        <BusinessUpgradeForm showBenefits onDone={close} />
+      </BottomSheet>
+
+      <BottomSheet open={sheet === 'signout'} onClose={close} title="Sign out?" description="You can sign back in any time with your email or phone.">
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onClick={close} className="py-3 rounded border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={logout}
+            className="py-3 rounded bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
+          >
+            <LogOut className="w-4 h-4" /> Sign out
+          </button>
+        </div>
+      </BottomSheet>
     </div>
   );
 };
