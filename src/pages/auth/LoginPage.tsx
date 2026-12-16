@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, ArrowRight, ArrowLeft, Loader2, ShieldCheck } from 'lucide-react';
+import { Mail, ArrowRight, Loader2, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { AuthLayout, useLogoSrc } from '../../components/layout/AuthLayout';
 
@@ -29,15 +29,6 @@ export const LoginPage: React.FC = () => {
   return (
     <AuthLayout>
       <div>
-        <button
-          type="button"
-          onClick={() => navigate('/welcome')}
-          className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white mb-6"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          Back
-        </button>
-
         <div className="flex flex-col items-center text-center mb-8 lg:items-start lg:text-left">
           <img
             src={logoSrc}
